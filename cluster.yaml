@@ -1,0 +1,22 @@
+# Cluster: CAPI'nin ust seviye nesnesi.
+# Kendisi makine olusturmaz; altyapiyi MaasCluster'a, control plane'i KubeadmControlPlane'e devreder.
+apiVersion: cluster.x-k8s.io/v1beta2
+kind: Cluster
+metadata:
+  name: maas-demo
+  namespace: default
+spec:
+  clusterNetwork:
+    pods:
+      cidrBlocks: ["192.168.0.0/16"]
+    services:
+      cidrBlocks: ["10.96.0.0/12"]
+    serviceDomain: cluster.local
+  infrastructureRef:
+    apiGroup: infrastructure.cluster.x-k8s.io
+    kind: MaasCluster
+    name: maas-demo
+  controlPlaneRef:
+    apiGroup: controlplane.cluster.x-k8s.io
+    kind: KubeadmControlPlane
+    name: maas-demo-control-plane

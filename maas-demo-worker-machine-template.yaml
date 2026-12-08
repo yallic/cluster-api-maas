@@ -1,0 +1,13 @@
+apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
+kind: MaasMachineTemplate
+metadata:
+  name: maas-demo-md-0
+  namespace: default
+spec:
+  template:
+    spec:
+      image: custom/u-2204-0-k-13511-0
+      minCPU: 2
+      minMemory: 3500
+      resourcePool: default
+      tags: ["worker"]

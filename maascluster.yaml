@@ -1,0 +1,10 @@
+# MaasCluster: cluster'in MAAS tarafindaki karsiligi (infrastructure provider: CAPMAAS).
+# dnsDomain: CAPMAAS, control plane endpoint'i icin MAAS'ta bu domain altinda
+# bir DNS kaydi acar (ornegin maas-demo-xxxxx.maas) ve control plane node IP'lerini ona baglar.
+apiVersion: infrastructure.cluster.x-k8s.io/v1beta1
+kind: MaasCluster
+metadata:
+  name: maas-demo
+  namespace: default
+spec:
+  dnsDomain: maas

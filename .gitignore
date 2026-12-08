@@ -1,0 +1,16 @@
+# Lab calisma dizini: MAAS API key, LXD sertifikasi, image-builder, venv, build ciktilari
+.work/
+
+# Workload cluster kubeconfig'leri (admin sertifikasi ve anahtari icerir!)
+*.kubeconfig
+kubeconfig*
+
+# Indirilen binary'ler
+clusterctl
+kind
+kubectl
+
+# Buyuk image dosyalari (GitHub Release'e yuklenecek)
+*.tar.gz
+*.qcow2
+*.img

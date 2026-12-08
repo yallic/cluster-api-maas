@@ -1,0 +1,24 @@
+apiVersion: cluster.x-k8s.io/v1beta2
+kind: MachineDeployment
+metadata:
+  name: maas-demo-md-0
+  namespace: default
+spec:
+  clusterName: maas-demo
+  replicas: 2
+  selector:
+    matchLabels:
+      cluster.x-k8s.io/cluster-name: maas-demo
+  template:
+    spec:
+      clusterName: maas-demo
+      version: v1.35.11
+      bootstrap:
+        configRef:
+          apiGroup: bootstrap.cluster.x-k8s.io
+          kind: KubeadmConfigTemplate
+          name: maas-demo-md-0
+      infrastructureRef:
+        apiGroup: infrastructure.cluster.x-k8s.io
+        kind: MaasMachineTemplate
+        name: maas-demo-md-0
